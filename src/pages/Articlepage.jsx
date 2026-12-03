@@ -27,7 +27,8 @@ export default function ArticlesPage() {
 
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  //line105
+  const backendOrigin = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:8000";
   // Modal States
   const [resubmitArticle, setResubmitArticle] = useState(null);
 
@@ -102,7 +103,7 @@ export default function ArticlesPage() {
           ) || submission.submission_files[0];
           const fileUrl = primaryDoc.file || "";
           mainFile = {
-            url: fileUrl.startsWith("http") ? fileUrl : `http://127.0.0.1:8000${fileUrl}`,
+            url: fileUrl.startsWith("http") ? fileUrl : `${backendOrigin}${fileUrl}`,
             name: primaryDoc.original_filename || "manuscript.pdf"
           };
         }
