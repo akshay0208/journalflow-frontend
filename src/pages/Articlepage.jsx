@@ -27,8 +27,8 @@ export default function ArticlesPage() {
 
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
-  //line105
   const backendOrigin = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:8000";
+
   // Modal States
   const [resubmitArticle, setResubmitArticle] = useState(null);
 
@@ -71,7 +71,7 @@ export default function ArticlesPage() {
         } else if (submission.status === "minor_revision") {
           statusLabel = "Minor Revision";
         } else if (submission.status === "resubmitted") {
-          statusLabel = "Resubmitted"; // <-- ADDED EXPLICIT RESUBMITTED STATUS
+          statusLabel = "Resubmitted";
         } else if (submission.status === "withdrawn") {
           statusLabel = "Withdrawn";
         } else if (submission.status === "draft") {
@@ -130,7 +130,7 @@ export default function ArticlesPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [backendOrigin]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -281,7 +281,7 @@ export default function ArticlesPage() {
         return "bg-orange-100 text-orange-800 font-bold border border-orange-200";
 
       case "Resubmitted":
-        return "bg-indigo-100 text-indigo-700 font-bold border border-indigo-200"; // <-- ADDED COLOR FOR RESUBMITTED
+        return "bg-indigo-100 text-indigo-700 font-bold border border-indigo-200";
 
       case "Withdrawn":
         return "bg-slate-100 text-slate-600 border border-slate-200";
@@ -393,8 +393,7 @@ export default function ArticlesPage() {
                           >
                             {keyword}
                           </span>
-                        )
-                        )}
+                        ))}
                       </div>
                     )}
                   </div>
@@ -524,7 +523,7 @@ export default function ArticlesPage() {
                     })()}
                   </div>
                 </div>
-              )
+              );
             })}
           </div>
         )}
@@ -537,7 +536,6 @@ export default function ArticlesPage() {
           onClose={() => setResubmitArticle(null)}
           onSuccess={() => {
             setResubmitArticle(null);
-            // --- UPDATED: Show toast and re-fetch instead of hard reloading! ---
             toast.success("Manuscript resubmitted successfully!");
             fetchSubmittedData();
           }}
