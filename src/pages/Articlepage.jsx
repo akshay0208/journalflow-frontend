@@ -27,7 +27,7 @@ export default function ArticlesPage() {
 
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
-  const backendOrigin = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:8000";
+  const backendOrigin = import.meta.env.VITE_BACKEND_URL;
 
   // Modal States
   const [resubmitArticle, setResubmitArticle] = useState(null);
